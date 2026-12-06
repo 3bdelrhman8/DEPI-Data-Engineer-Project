@@ -1,0 +1,249 @@
+version: 2
+
+models:
+  # =========================
+  # DIMENSIONS
+  # =========================
+
+  - name: dim_locations
+    description: "Dimension table containing unique geographic location attributes including city, state, latitude, and longitude."
+    columns:
+      - name: location_key
+        description: "Surrogate primary key for each location."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: location_id
+        description: "Natural identifier for each location."
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_customers
+    description: "Dimension table containing customer profiles and their location references."
+    columns:
+      - name: customer_key
+        description: "Surrogate primary key for each customer."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+        description: "Natural identifier for each customer."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: location_id
+        description: "Location identifier referencing dim_locations."
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_locations')
+                field: location_id
+              config:
+                severity: warn
+
+  - name: dim_products
+    description: "Dimension table containing product attributes, categories, and weight classifications."
+    columns:
+      - name: product_key
+        description: "Surrogate primary key for each product."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: product_id
+        description: "Natural identifier for each product."
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_sellers
+    description: "Dimension table containing seller profiles and their location references."
+    columns:
+      - name: seller_key
+        description: "Surrogate primary key for each seller."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: seller_id
+        description: "Natural identifier for each seller."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: location_id
+        description: "Location identifier referencing dim_locations."
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_locations')
+                field: location_id
+              config:
+                severity: warn
+
+  - name: dim_date
+    description: "Calendar date dimension table containing calendar attributes."
+    columns:
+      - name: date_key
+        description: "Primary key in YYYYMMDD integer format."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: full_date
+        description: "Calendar date value."
+        data_tests:
+          - unique
+          - not_null
+
+  # =========================
+  # FACT ORDERS
+  # =========================
+
+  - name: fact_orders
+    description: "Fact table at the order-item grain, containing one row per order_id and item_seq with customer, seller, product, location, date, pricing, freight, and delivery information."
+
+    columns:
+      - name: order_item_key
+        description: "Surrogate primary key for each order item."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: order_id
+        description: "Natural order identifier."
+        data_tests:
+          - not_null
+
+      - name: item_seq
+        description: "Sequence number of the item within the order."
+        data_tests:
+          - not_null
+
+      - name: order_status
+        description: "Current status of the order."
+
+      - name: customer_key
+        description: "Foreign key referencing dim_customers."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_key
+
+      - name: seller_key
+        description: "Foreign key referencing dim_sellers."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_sellers')
+                field: seller_key
+
+      - name: product_key
+        description: "Foreign key referencing dim_products."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_products')
+                field: product_key
+
+      - name: location_key
+        description: "Foreign key referencing dim_locations."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_locations')
+                field: location_key
+
+      - name: purchase_date_key
+        description: "Purchase date foreign key referencing dim_date."
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+
+      - name: shipped_date_key
+        description: "Shipping date foreign key referencing dim_date."
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+
+      - name: delivered_date_key
+        description: "Delivered date foreign key referencing dim_date."
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+
+      - name: estimated_date_key
+        description: "Estimated delivery date foreign key referencing dim_date."
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+
+      - name: price
+        description: "Order item price."
+
+      - name: freight_value
+        description: "Shipping freight cost for the order item."
+
+      - name: delivery_days
+        description: "Number of calendar days between purchase and delivery."
+
+      - name: is_delivered_on_time
+        description: "Indicates whether the order was delivered on or before the estimated delivery date."
+
+  # =========================
+  # FACT WEATHER
+  # =========================
+
+  - name: fact_weather
+    description: "Fact table at the location-date grain, containing one row per location and weather date with daily weather observations."
+
+    columns:
+      - name: weather_key
+        description: "Surrogate primary key for each location-date weather record."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: location_key
+        description: "Foreign key referencing dim_locations."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_locations')
+                field: location_key
+
+      - name: weather_date_key
+        description: "Weather observation date foreign key referencing dim_date."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+
+      - name: temp_max_c
+        description: "Maximum daily temperature in Celsius."
+
+      - name: temp_min_c
+        description: "Minimum daily temperature in Celsius."
+
+      - name: precipitation_mm
+        description: "Daily precipitation in millimeters."

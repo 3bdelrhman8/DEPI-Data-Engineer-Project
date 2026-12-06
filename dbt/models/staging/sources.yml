@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: raw
+    database: logistics_dw
+    schema: raw
+    tables:
+      - name: customers
+      - name: locations
+      - name: order_items
+      - name: orders
+      - name: products
+      - name: sellers
+      - name: weather_data_cleaned
