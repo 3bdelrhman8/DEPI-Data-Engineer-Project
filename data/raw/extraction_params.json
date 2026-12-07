@@ -1,0 +1,56 @@
+{
+    "start_date": "2017-09-01",
+    "end_date": "2018-08-29",
+    "locations": [
+        {
+            "location_id": "SP",
+            "latitude": -23.55,
+            "longitude": -46.63
+        },
+        {
+            "location_id": "RJ",
+            "latitude": -22.91,
+            "longitude": -43.17
+        },
+        {
+            "location_id": "MG",
+            "latitude": -19.92,
+            "longitude": -43.94
+        },
+        {
+            "location_id": "RS",
+            "latitude": -30.03,
+            "longitude": -51.23
+        },
+        {
+            "location_id": "PR",
+            "latitude": -25.43,
+            "longitude": -49.27
+        },
+        {
+            "location_id": "SC",
+            "latitude": -27.6,
+            "longitude": -48.55
+        },
+        {
+            "location_id": "BA",
+            "latitude": -12.97,
+            "longitude": -38.51
+        },
+        {
+            "location_id": "DF",
+            "latitude": -15.78,
+            "longitude": -47.93
+        },
+        {
+            "location_id": "GO",
+            "latitude": -16.69,
+            "longitude": -49.25
+        },
+        {
+            "location_id": "ES",
+            "latitude": -20.32,
+            "longitude": -40.34
+        }
+    ]
+}
