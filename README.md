@@ -115,7 +115,7 @@ DEPI-Data-Engineer-Project/
 | Member | Role | GitHub |
 | :--- | :--- | :--- |
 | **Ziad Sameh Behairy** | Team Leader, Ingestion & ETL | [@ZiadSamehBehairy](https://github.com/ZiadSamehBehairy) |
-| **Abdelrahman Ahmed** | Airflow & Pipeline Integration | [@3bdelrhman8](https://github.com/3bdelrhman8) |
+| **Abdelrahman Ahmed** | Airflow, Docker & Pipeline Integration | [@3bdelrhman8](https://github.com/3bdelrhman8) |
 | **Abdallah Gaber** | Database & Data Quality | [@abdalla122344](https://github.com/abdalla122344) |
 | **Omar Mostafa** | dbt & Data Modeling | [@omarmos988](https://github.com/omarmos988) |
 | **Mahmoud Ali** | Analytics & KPIs | [@Mahmoudali107](https://github.com/Mahmoudali107) |
